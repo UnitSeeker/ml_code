@@ -1,0 +1,83 @@
+[tool.poetry]
+name = "ml-algorithms"
+version = "0.1.0"
+description = "A collection of machine learning algorithms and examples"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "basic_algorithm"}, {include = "RL"}, {include = "keras"}, {include = "nlp"}, {include = "number_recognization"}, {include = "opencv"}, {include = "sklearn"}, {include = "tensorflow"}]
+
+[tool.poetry.dependencies]
+python = ">=3.8,<3.12"
+numpy = "^1.21.0"
+pandas = "^1.3.0"
+matplotlib = "^3.4.0"
+scikit-learn = "^1.0.0"
+tensorflow = "^2.11.0"
+opencv-python = "^4.5.0"
+nltk = "^3.6.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.0"
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=basic_algorithm",
+    "--cov=RL", 
+    "--cov=keras",
+    "--cov=nlp",
+    "--cov=number_recognization",
+    "--cov=opencv",
+    "--cov=sklearn",
+    "--cov=tensorflow",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80"
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests", 
+    "slow: Slow running tests"
+]
+filterwarnings = [
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning"
+]
+
+[tool.coverage.run]
+source = ["basic_algorithm", "RL", "keras", "nlp", "number_recognization", "opencv", "sklearn", "tensorflow"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/migrations/*",
+    "*/venv/*",
+    "*/.venv/*"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:"
+]
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
